@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #030403;
+  --color-surface-1: #0a0d0a;
+  --color-surface-2: #101410;
+  --color-surface-3: #161b16;
+  --color-border-hud: #1e261e;
+  --color-nv-green: #76b900;
+  --color-nv-lime: #9eff00;
+  --color-hud-label: #7a8a7a;
+  --color-hud-cyan: #00e5ff;
+  --color-hud-amber: #ffb800;
+  --color-hud-crimson: #ff3b3b;
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  background-color: #030403;
+  color: #f2f6f2;
+  font-family: var(--font-sans);
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  background-color: #030403;
+  color: #f2f6f2;
+}
+
+.hud-backdrop {
+  background-color: #030403;
+  background-image:
+    radial-gradient(ellipse 75% 42% at 50% 0%, rgba(118, 185, 0, 0.08) 0%, transparent 72%),
+    radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 100% 100%, 24px 24px;
+  background-position: 0 0, 0 0;
+}
+
+.hud-surface {
+  background-color: #0a0d0a;
+  border: 1px solid #1e261e;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.hud-elevated {
+  background-color: #101410;
+  border: 1px solid #1e261e;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.hud-reticle-bg {
+  background-color: #050705;
+  background-image:
+    linear-gradient(to right, rgba(118, 185, 0, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(118, 185, 0, 0.045) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes hudStreamBorder {
+  0%,
+  100% {
+    border-color: rgba(118, 185, 0, 0.55);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.05),
+      0 0 12px rgba(118, 185, 0, 0.16);
+  }
+  50% {
+    border-color: rgba(158, 255, 0, 0.85);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.07),
+      0 0 18px rgba(158, 255, 0, 0.28);
+  }
+}
+
+.hud-streaming-panel {
+  animation: hudStreamBorder 1.8s ease-in-out infinite;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #273227 #070907;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: #070907;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: #273227;
+  border-radius: 2px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: #3a4a3a;
+}
